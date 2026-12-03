@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLB Skeleton Inspector</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111827;
+            color: white;
+        }
+
+        header {
+            padding: 15px 20px;
+            background: #1f2937;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+        }
+
+        #status {
+            color: #93c5fd;
+            font-size: 14px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            height: calc(100vh - 75px);
+        }
+
+        #viewer {
+            min-width: 0;
+            position: relative;
+        }
+
+        #panel {
+            overflow: auto;
+            padding: 15px;
+            background: #1f2937;
+            border-left: 1px solid #374151;
+        }
+
+        button, input {
+            padding: 9px;
+            margin: 4px 0;
+            border-radius: 5px;
+            border: 1px solid #4b5563;
+        }
+
+        button {
+            cursor: pointer;
+            background: #2563eb;
+            color: white;
+        }
+
+        input {
+            width: 100%;
+            background: #111827;
+            color: white;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #4b5563;
+            padding: 7px;
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+        }
+
+        th {
+            background: #374151;
+            position: sticky;
+            top: 0;
+        }
+
+        tr:hover {
+            background: #374151;
+        }
+
+        .bone-name {
+            color: #93c5fd;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .layout {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            #viewer {
+                height: 60vh;
+            }
+
+            #panel {
+                border-left: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>GLB Skeleton Inspector</h2>
+    <div id="status">Loading 3D model...</div>
+</header>
+
+<div class="layout">
+
+    <div id="viewer"></div>
+
+    <div id="panel">
+
+        <h3>Model Information</h3>
+        <div id="modelInfo">Waiting for model...</div>
+
+        <hr>
+
+        <h3>Bone Search</h3>
+        <input
+            type="text"
+            id="search"
+            placeholder="Search bone name..."
+        >
+
+        <button id="downloadBtn">Download Skeleton JSON</button>
+
+        <h3>Bone Hierarchy</h3>
+        <pre id="hierarchy">Loading...</pre>
+
+        <h3>Bone Details</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Bone</th>
+                    <th>Parent Bone</th>
+                    <th>Child Bones</th>
+                    <th>World Position</th>
+                    <th>Local Position</th>
+                    <th>Rest Direction</th>
+                </tr>
+            </thead>
+
+            <tbody id="boneTable"></tbody>
+        </table>
+
+    </div>
+
+</div>
+
+<script type="importmap">
+{
+    "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+}
+</script>
+
+<script type="module" src="./rig_inspector.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,208 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b1220;
+    color: #e5edf8;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    padding: 18px 24px;
+    background: #111b2b;
+    border-bottom: 1px solid #29374c;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+h1 {
+    font-size: 21px;
+    margin: 0 0 5px;
+}
+
+header p {
+    color: #91a2b9;
+    margin: 0;
+}
+
+#connection {
+    color: #fbbf24;
+    font-size: 12px;
+}
+
+#connection.online {
+    color: #4ade80;
+}
+
+main {
+    max-width: 1500px;
+    margin: auto;
+    padding: 18px;
+
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 16px;
+}
+
+.viewer,
+.panel {
+    background: #121d2d;
+    border: 1px solid #29394f;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.viewer {
+    display: flex;
+    flex-direction: column;
+    min-height: 650px;
+}
+
+.panelTitle {
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #29394f;
+}
+
+#stage {
+    flex: 1;
+    min-height: 560px;
+}
+
+#stage canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 9px 13px;
+    cursor: pointer;
+}
+
+aside {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.panel {
+    padding: 15px;
+}
+
+.panel h3 {
+    margin-top: 0;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin: 12px 0;
+}
+
+.stats div {
+    background: #0b1524;
+    padding: 10px;
+    border-radius: 7px;
+}
+
+.stats small {
+    display: block;
+    color: #91a2b9;
+    font-size: 10px;
+}
+
+.stats strong {
+    font-size: 15px;
+}
+
+.tableHead,
+.coord {
+    display: grid;
+    grid-template-columns: 1.3fr repeat(3, 0.7fr);
+    gap: 5px;
+    padding: 7px;
+    font-size: 11px;
+}
+
+.tableHead {
+    color: #91a2b9;
+    border-bottom: 1px solid #29394f;
+}
+
+.coords {
+    max-height: 250px;
+    overflow-y: auto;
+    color: #9fc8ff;
+}
+
+.coord {
+    border-bottom: 1px solid #1f2d40;
+    font-variant-numeric: tabular-nums;
+}
+
+.coord span:not(:first-child) {
+    text-align: right;
+}
+
+label {
+    display: block;
+    margin: 18px 0;
+    font-size: 12px;
+}
+
+output {
+    float: right;
+    color: #93c5fd;
+}
+
+input[type="range"] {
+    width: 100%;
+    display: block;
+    margin-top: 10px;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tip,
+footer {
+    color: #91a2b9;
+    font-size: 11px;
+    padding: 12px;
+}
+
+footer {
+    text-align: center;
+}
+
+@media(max-width: 850px) {
+
+    main {
+        grid-template-columns: 1fr;
+    }
+
+    .viewer {
+        min-height: 500px;
+    }
+
+    #stage {
+        min-height: 420px;
+    }
+
+}

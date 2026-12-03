@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>MediaPipe 3D Human Motion</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <h1>MediaPipe 3D Motion Capture</h1>
+        <p>Python AI Pose Tracking + Three.js</p>
+    </div>
+
+    <div id="connection">
+        ● Waiting for Python
+    </div>
+
+</header>
+
+<main>
+
+    <section class="viewer">
+
+        <div class="panelTitle">
+
+            <b>3D Human Model</b>
+
+            <button id="reset">
+                Reset Pose
+            </button>
+
+        </div>
+
+        <div id="stage"></div>
+
+        <p class="tip">
+            Drag to rotate the 3D model.
+            Scroll to zoom.
+        </p>
+
+    </section>
+
+
+    <aside>
+
+        <section class="panel">
+
+            <h3>Live Tracking</h3>
+
+            <div class="stats">
+
+                <div>
+                    <small>Landmarks</small>
+                    <strong id="count">0 / 33</strong>
+                </div>
+
+                <div>
+                    <small>FPS</small>
+                    <strong id="fps">0</strong>
+                </div>
+
+                <div>
+                    <small>Status</small>
+                    <strong id="poseStatus">Waiting</strong>
+                </div>
+
+            </div>
+
+            <div class="tableHead">
+                <span>Joint</span>
+                <span>X</span>
+                <span>Y</span>
+                <span>Z</span>
+            </div>
+
+            <div id="coords" class="coords">
+                Waiting for landmarks...
+            </div>
+
+        </section>
+
+
+        <section class="panel">
+
+            <h3>Animation Settings</h3>
+
+            <label>
+                Rotation Strength
+
+                <output id="strengthOut">0.85</output>
+
+                <input
+                    id="strength"
+                    type="range"
+                    min="0.1"
+                    max="1"
+                    step="0.05"
+                    value="0.85"
+                >
+            </label>
+
+            <label>
+                Visibility Threshold
+
+                <output id="visibilityOut">0.45</output>
+
+                <input
+                    id="visibility"
+                    type="range"
+                    min="0.1"
+                    max="0.9"
+                    step="0.05"
+                    value="0.45"
+                >
+            </label>
+
+            <label class="check">
+                <input id="showBones" type="checkbox">
+                Show Skeleton
+            </label>
+
+        </section>
+
+    </aside>
+
+</main>
+
+<footer>
+
+    Python MediaPipe processes webcam frames locally.
+    Three.js receives XYZ landmark data through WebSocket.
+
+</footer>
+
+<script type="module" src="app.js"></script>
+
+</body>
+
+</html>
